@@ -1,25 +1,42 @@
-import React from "react";
+import { NavLink } from "react-router-dom";
 
 function Header() {
   return (
-    <header className="yellow-500 shadow-sm fixed w-full top-0 left-0 z-50">
-      <nav className="flex items-center justify-between px-8 py-3">
-    
-        <div className="flex items-center space-x-2">
-          <span className="yellow-500 text-2xl">🏆</span>
-        </div>
+    <header className="bg-slate-900 shadow-md">
+      <nav className="container mx-auto flex items-center justify-between px-8 py-3">
+        <NavLink to="/" className="flex items-center space-x-2">
+          <span className="text-yellow-500 text-3xl">🏆</span>
+        </NavLink>
 
-        
-        <ul className="flex space-x-8 text-gray-600 font-medium">
+        <ul className="flex space-x-8 font-medium">
           <li>
-            <a href="#" className="yellow-500 border-b-2 yellow-500 pb-1">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `pb-1 border-b-2 transition-colors duration-200 hover:text-yellow-400 ${
+                  isActive
+                    ? 'text-yellow-400 border-yellow-400'
+                    : 'text-gray-300 border-transparent'
+                }`
+              }
+            >
               Início
-            </a>
+            </NavLink>
           </li>
           <li>
-            <a href="#" className="hover:text-yellow-500">
+            <NavLink
+              to="/time"
+              className={({ isActive }) =>
+                `pb-1 border-b-2 transition-colors duration-200 hover:text-yellow-400 ${
+                  isActive
+                    ? 'text-yellow-400 border-yellow-400'
+                    : 'text-gray-300 border-transparent'
+                }`
+              }
+            >
               Times
-            </a>
+            </NavLink>
           </li>
         </ul>
       </nav>
