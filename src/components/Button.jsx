@@ -1,4 +1,4 @@
-export function Button({ variant, icon, children }) {
+export function Button({ variant, icon, children, onClick }) {
   const baseStyles = "flex items-center justify-center gap-2 font-bold py-3 px-6 rounded-lg transition-colors duration-300";
 
   const variantStyles = {
@@ -7,7 +7,7 @@ export function Button({ variant, icon, children }) {
   };
 
   return (
-    <button className={`${baseStyles} ${variantStyles[variant]}`}>
+    <button onClick={onClick} className={`${baseStyles} ${variantStyles[variant]}`}>
       {icon}
       {children}
     </button>

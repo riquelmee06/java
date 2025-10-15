@@ -10,10 +10,10 @@ const calendarIcon = (
   </svg>
 );
 
-export function Hero() {
+export function Hero({ onScrollClick }) {
   return (
     <section
-      className="relative h-[80vh] flex items-center justify-center text-white bg-cover bg-center"
+      className="relative h-[60vh] flex items-center justify-center text-white bg-cover bg-center"
       style={{ backgroundImage: `url('${homefoto}')` }}
     >
       <div className="absolute inset-0 bg-black/60"></div>
@@ -31,7 +31,7 @@ export function Hero() {
               Conhecer os Times
             </Button>
           </Link>
-          <Button variant="secondary" icon={calendarIcon}>
+          <Button variant="secondary" icon={calendarIcon} onClick={onScrollClick}>
             Próximos Jogos
           </Button>
         </div>
