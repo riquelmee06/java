@@ -5,7 +5,7 @@ export default function Root() {
   return (
     <>
       <Header />
-      <main className="p-8">
+      <main>
         <Outlet />
       </main>
     </>
