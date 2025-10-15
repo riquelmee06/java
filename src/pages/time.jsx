@@ -1,4 +1,6 @@
 import { ClassificacaoSection } from '../components/ClassificacaoSection';
+import { SectionTitle } from '../components/SectionTitle';
+import { DeclaracaoForm } from '../components/DeclaracaoForm';
 
 import santosLogo from '../assets/escudos/santos.png';
 import palmeirasLogo from '../assets/escudos/palmeiras.png';
@@ -28,10 +30,24 @@ const timesData = [
   { nome: 'Coritiba', logo: coritibaLogo, pontos: 40, vitorias: 10, empates: 10, derrotas: 18, saldoGols: -15 },
 ];
 
+const teamNamesForForm = timesData.map(time => time.nome).sort();
+
 export function TimePage() {
   return (
     <div className="container mx-auto px-4 py-16">
       <ClassificacaoSection times={timesData} />
+
+      <div className="mt-24 max-w-2xl mx-auto">
+        <div className="text-center">
+          <SectionTitle 
+            title="Declare Seu Amor"
+            subtitle="Deixe uma mensagem de apoio ao seu time do coração"
+          />
+        </div>
+        <div className="mt-8 bg-white p-8 rounded-xl shadow-md border border-slate-200">
+          <DeclaracaoForm teamNames={teamNamesForForm} />
+        </div>
+      </div>
     </div>
   );
 }
