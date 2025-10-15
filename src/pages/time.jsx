@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { ClassificacaoSection } from '../components/ClassificacaoSection';
 import { SectionTitle } from '../components/SectionTitle';
 import { DeclaracaoForm } from '../components/DeclaracaoForm';
+import { Button } from '../components/Button';
 
 import santosLogo from '../assets/escudos/santos.png';
 import palmeirasLogo from '../assets/escudos/palmeiras.png';
@@ -14,6 +16,8 @@ import bahiaLogo from '../assets/escudos/bahia.png';
 import vascoLogo from '../assets/escudos/vasco.png';
 import vitoriaLogo from '../assets/escudos/vitoria.png';
 import coritibaLogo from '../assets/escudos/coritiba.png';
+
+import iconcoracao from '../assets/icon-coracao.png';
 
 const timesData = [
   { nome: 'Santos', logo: santosLogo, pontos: 81, vitorias: 25, empates: 6, derrotas: 7, saldoGols: 40 },
@@ -33,11 +37,27 @@ const timesData = [
 const teamNamesForForm = timesData.map(time => time.nome).sort();
 
 export function TimePage() {
+    const formSectionRef = useRef(null);
+
+    const handleScrollToForm = () => {
+    formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   return (
     <div className="container mx-auto px-4 py-16">
+        <div className="flex justify-center mb-12">
+            <Button
+          variant="primary" 
+          icon={<img src={iconcoracao} alt='Ícone de coração' className="w-8 h-8" />}
+          onClick={handleScrollToForm} 
+          className="shadow-2xl hover:shadow-2xl hover:-translate-y-1 active:scale-95"
+        >
+          Fazer uma declaração para o seu time
+        </Button>
+      </div>
+
       <ClassificacaoSection times={timesData} />
 
-      <div className="mt-24 max-w-2xl mx-auto">
+      <div ref={formSectionRef} className="mt-24 max-w-2xl mx-auto">
         <div className="text-center">
           <SectionTitle 
             title="Declare Seu Amor"
